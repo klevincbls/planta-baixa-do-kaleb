@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planta Baixa Interativa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Planta Baixa Interativa</h1>
+        <p>Explore os ambientes da nossa empresa clicando nos cômodos.</p>
+    </header>
+
+    <main>
+        <section class="planta-container">
+
+            <div class="planta">
+                <img src="planta.png" alt="Planta baixa da empresa">
+
+                <button class="area reunioes"
+                    data-nome="Sala de Reuniões"
+                    data-descricao="Ambiente destinado à realização de reuniões, apresentações, planejamentos e conversas entre os funcionários e clientes.">
+                    <span>Sala de Reuniões</span>
+                </button>
+
+                <button class="area copa"
+                    data-nome="Copa"
+                    data-descricao="Espaço reservado para os funcionários fazerem suas refeições, tomarem café e descansarem durante os intervalos.">
+                    <span>Copa</span>
+                </button>
+
+                <button class="area banheiro"
+                    data-nome="Banheiro"
+                    data-descricao="Ambiente destinado à higiene pessoal e às necessidades dos funcionários e visitantes da empresa.">
+                    <span>Banheiro</span>
+                </button>
+
+                <button class="area escritorio"
+                    data-nome="Escritório"
+                    data-descricao="Local onde os funcionários realizam atividades administrativas, organizam documentos, utilizam computadores e desenvolvem as tarefas da empresa.">
+                    <span>Escritório</span>
+                </button>
+
+                <button class="area recepcao"
+                    data-nome="Recepção"
+                    data-descricao="Primeiro ambiente de contato com a empresa. É onde os visitantes são recebidos, orientados e encaminhados aos demais setores.">
+                    <span>Recepção</span>
+                </button>
+            </div>
+
+        </section>
+
+        <section class="informacoes" id="informacoes">
+            <h2 id="titulo">Bem-vindo à planta!</h2>
+            <p id="descricao">
+                Clique em qualquer cômodo da planta baixa para visualizar
+                sua descrição e conhecer sua função dentro da empresa.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Planta Baixa Interativa | Organização dos Ambientes</p>
+    </footer>
+
+    <script>
+        const areas = document.querySelectorAll(".area");
+
+        const titulo = document.getElementById("titulo");
+        const descricao = document.getElementById("descricao");
+
+        areas.forEach(area => {
+            area.addEventListener("click", () => {
+
+                titulo.textContent = area.dataset.nome;
+                descricao.textContent = area.dataset.descricao;
+
+                areas.forEach(item => {
+                    item.classList.remove("selecionado");
+                });
+
+                area.classList.add("selecionado");
+            });
+        });
+    </script>
+
+</body>
+</html>
+

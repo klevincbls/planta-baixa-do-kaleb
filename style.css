@@ -1,0 +1,195 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #222;
+}
+
+header {
+    background: #172b3a;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 15px;
+    color: #dbe5ec;
+}
+
+main {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.planta-container {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.planta {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 709 / 555;
+}
+
+.planta img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+.area {
+    position: absolute;
+    border: 2px solid transparent;
+    background: rgba(255, 255, 255, 0);
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.area span {
+    background: rgba(23, 43, 58, 0.85);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    opacity: 0;
+    transition: 0.2s;
+    text-align: center;
+}
+
+.area:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: #ffffff;
+}
+
+.area:hover span,
+.area.selecionado span {
+    opacity: 1;
+}
+
+.area.selecionado {
+    background: rgba(255, 255, 255, 0.30);
+    border: 3px solid #172b3a;
+}
+
+/* POSIÇÃO DOS CÔMODOS */
+
+.reunioes {
+    left: 0;
+    top: 0;
+    width: 41%;
+    height: 46.5%;
+}
+
+.copa {
+    left: 41.1%;
+    top: 0;
+    width: 40.9%;
+    height: 46.5%;
+}
+
+.banheiro {
+    left: 82.1%;
+    top: 0;
+    width: 17.9%;
+    height: 46.5%;
+}
+
+.escritorio {
+    left: 0;
+    top: 46.7%;
+    width: 51.9%;
+    height: 53.3%;
+}
+
+.recepcao {
+    left: 52.1%;
+    top: 46.7%;
+    width: 47.9%;
+    height: 53.3%;
+}
+
+/* PAINEL DE INFORMAÇÕES */
+
+.informacoes {
+    background: white;
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 6px solid #e67e22;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    min-height: 130px;
+}
+
+.informacoes h2 {
+    color: #172b3a;
+    margin-bottom: 12px;
+    font-size: 23px;
+}
+
+.informacoes p {
+    color: #555;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 13px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    main {
+        padding: 0 10px;
+    }
+
+    .planta-container {
+        padding: 5px;
+    }
+
+    .area span {
+        font-size: 8px;
+        padding: 4px;
+    }
+
+    .informacoes {
+        padding: 18px;
+    }
+
+    .informacoes h2 {
+        font-size: 20px;
+    }
+
+    .informacoes p {
+        font-size: 14px;
+    }
+}
